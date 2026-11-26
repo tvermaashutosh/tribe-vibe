@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnAndCollect } from '../spawnAndCollect.js';
 import { YTDLP_BINARY } from '../constants.js';
+import { trace } from '../debugTrace.js';
 
 // Chain of Responsibility: YouTube's serving behavior for direct/streamed
 // URLs shifts over time (which player clients still get plain https URLs,
@@ -105,7 +106,7 @@ export class YoutubeResolver {
     const cached = fs.readdirSync(cacheDir).find((name) => name.startsWith(`${videoId}.`));
     if (cached) return path.join(cacheDir, cached);
 
-    const { code, stderr, spawnError } = await spawnAndCollect(YTDLP_BINARY, [
+    const args = [
       '-f',
       'bestaudio/best',
       '--no-warnings',
@@ -113,9 +114,25 @@ export class YoutubeResolver {
       path.join(cacheDir, '%(id)s.%(ext)s'),
       ...NETWORK_TIMEOUT_ARGS,
       this.toWatchUrl(videoId),
-    ]);
-    if (spawnError) throw this.missingBinaryError(spawnError);
-    if (code !== 0) throw enrichError(stderr, 'yt-dlp download failed', this.platform.getYtDlpConfigHint());
+    ];
+    let result = await spawnAndCollect(YTDLP_BINARY, args);
+    if (result.spawnError) throw this.missingBinaryError(result.spawnError);
+
+    // A user yt-dlp config can pin YouTube clients that stop returning
+    // playable formats. Preserve that config normally; retry once with
+    // yt-dlp's defaults only for this specific format-selection failure.
+    if (result.code !== 0 && /Requested format is not available/i.test(result.stderr)) {
+      trace(`YoutubeResolver.downloadAudio: configured clients returned no playable format for videoId=${videoId}; retrying with yt-dlp defaults`);
+      result = await spawnAndCollect(YTDLP_BINARY, [
+        ...args.slice(0, -1),
+        '--extractor-args',
+        'youtube:player_client=default',
+        args.at(-1),
+      ]);
+      if (result.spawnError) throw this.missingBinaryError(result.spawnError);
+    }
+
+    if (result.code !== 0) throw enrichError(result.stderr, 'yt-dlp download failed', this.platform.getYtDlpConfigHint());
 
     const downloaded = fs.readdirSync(cacheDir).find((name) => name.startsWith(`${videoId}.`));
     if (!downloaded) throw new Error('Download finished but no file was produced — see the yt-dlp output above.');

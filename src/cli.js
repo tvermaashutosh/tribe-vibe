@@ -200,6 +200,7 @@ async function runSession({ args, platform, isControlFlag, flag, sessionLock }) 
           });
         }
       } catch (err) {
+        trace(`cli.js: ${intent.kind} playback failed: ${err.message}`);
         console.error(formatCliStatus('error', `tv error: ${err.message}`));
       }
 

@@ -82,6 +82,74 @@ test(
   }),
 );
 
+test('downloadAudio retries unavailable formats with yt-dlp default YouTube clients', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-ytdlp-fallback-'));
+  const binDir = path.join(dir, 'bin');
+  const cacheDir = path.join(dir, 'cache');
+  const argvFile = path.join(dir, 'argv.jsonl');
+  fs.mkdirSync(binDir);
+  fs.writeFileSync(
+    path.join(binDir, 'yt-dlp'),
+    `#!/usr/bin/env node
+import fs from 'node:fs';
+const args = process.argv.slice(2);
+fs.appendFileSync(${JSON.stringify(argvFile)}, JSON.stringify(args) + '\\n');
+if (!args.includes('youtube:player_client=default')) {
+  console.error('ERROR: Requested format is not available');
+  process.exit(1);
+}
+const output = args[args.indexOf('-o') + 1]
+  .replace('%(id)s', 'abc123')
+  .replace('%(ext)s', 'm4a');
+fs.writeFileSync(output, 'audio');
+`,
+    { mode: 0o755 },
+  );
+  const originalPath = process.env.PATH;
+  process.env.PATH = `${binDir}:${originalPath}`;
+  try {
+    const resolver = new YoutubeResolver(fakePlatform());
+    const result = await resolver.downloadAudio('abc123', cacheDir);
+    assert.equal(result, path.join(cacheDir, 'abc123.m4a'));
+    assert.equal(fs.readFileSync(result, 'utf8'), 'audio');
+    const calls = fs.readFileSync(argvFile, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+    assert.equal(calls.length, 2);
+    assert.ok(!calls[0].includes('youtube:player_client=default'));
+    assert.ok(calls[1].includes('youtube:player_client=default'));
+  } finally {
+    process.env.PATH = originalPath;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('downloadAudio does not retry other yt-dlp failures with default clients', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-ytdlp-no-fallback-'));
+  const binDir = path.join(dir, 'bin');
+  const argvFile = path.join(dir, 'argv.jsonl');
+  fs.mkdirSync(binDir);
+  fs.writeFileSync(
+    path.join(binDir, 'yt-dlp'),
+    `#!/usr/bin/env node
+import fs from 'node:fs';
+fs.appendFileSync(${JSON.stringify(argvFile)}, JSON.stringify(process.argv.slice(2)) + '\\n');
+console.error('ERROR: HTTP Error 403: Forbidden');
+process.exit(1);
+`,
+    { mode: 0o755 },
+  );
+  const originalPath = process.env.PATH;
+  process.env.PATH = `${binDir}:${originalPath}`;
+  try {
+    const resolver = new YoutubeResolver(fakePlatform());
+    await assert.rejects(() => resolver.downloadAudio('abc123', path.join(dir, 'cache')), /HTTP Error 403/);
+    const calls = fs.readFileSync(argvFile, 'utf8').trim().split('\n');
+    assert.equal(calls.length, 1);
+  } finally {
+    process.env.PATH = originalPath;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 // Deliberately no flat wall-clock ceiling on the whole process — an earlier
 // version of this fix added one, and it broke long songs, since a bigger
 // file genuinely takes longer to transfer even on a healthy connection.
