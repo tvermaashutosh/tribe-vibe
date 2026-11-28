@@ -29,7 +29,7 @@ async function installFishHistoryIntegration() {
 
   const configHome = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
   const fishConfigDir = path.join(configHome, 'fish', 'conf.d');
-  const sourceFile = fileURLToPath(new URL('../shell/fish/conf.d/tribe-vibe.fish', import.meta.url));
+  const sourceFile = fileURLToPath(new URL('./shell/fish/conf.d/tribe-vibe.fish', import.meta.url));
   const destinationFile = path.join(fishConfigDir, 'tribe-vibe-history.fish');
 
   await mkdir(fishConfigDir, { recursive: true });
