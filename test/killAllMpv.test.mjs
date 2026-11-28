@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { killAllByExactName } from '../src/player/killAllMpv.js';
+import { killAllByExactName } from '../src/playback/killAllMpv.js';
 import { getPlatform } from '../src/platform/index.js';
 
 // A copy of the real `sleep` binary, renamed — confirmed live that this

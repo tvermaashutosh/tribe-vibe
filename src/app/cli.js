@@ -1,22 +1,22 @@
 import { getPlatform } from '../platform/index.js';
-import { AliasRepository } from '../repository/aliasRepository.js';
-import { PlaylistRepository } from '../repository/playlistRepository.js';
-import { SettingsRepository } from '../repository/settingsRepository.js';
-import { TokenRegistry } from '../repository/tokenRegistry.js';
-import { clearCacheDir } from '../repository/clearCacheDir.js';
-import { acquireSessionLock, releaseSessionLock } from '../repository/sessionLock.js';
-import { MpvDaemonSupervisor } from '../player/mpvDaemonSupervisor.js';
-import { MpvIpcClient } from '../player/mpvIpcClient.js';
-import { Player } from '../player/player.js';
-import { playSongForeground, playPlaylistForeground } from '../player/directPlay.js';
-import { formatPlaylistSongList } from '../player/playlistSongList.js';
+import { AliasRepository } from '../data/aliasRepository.js';
+import { PlaylistRepository } from '../data/playlistRepository.js';
+import { SettingsRepository } from '../data/settingsRepository.js';
+import { TokenRegistry } from '../data/tokenRegistry.js';
+import { clearCacheDir } from '../data/clearCacheDir.js';
+import { acquireSessionLock, releaseSessionLock } from '../data/sessionLock.js';
+import { MpvDaemonSupervisor } from '../playback/mpvDaemonSupervisor.js';
+import { MpvIpcClient } from '../playback/mpvIpcClient.js';
+import { Player } from '../playback/player.js';
+import { playSongForeground, playPlaylistForeground } from '../playback/directPlay.js';
+import { formatPlaylistSongList } from '../playback/playlistSongList.js';
 import { formatCliStatus } from '../ui-support/statusLevel.js';
 import { clearPrivatePlaybackBlankLine } from '../ui-support/clearPrivatePlaybackBlankLine.js';
-import { YoutubeResolver } from '../resolvers/youtubeResolver.js';
-import { createCommandRegistry } from '../commands/commandRegistry.js';
-// import { resolveTypedInput } from '../pipeline/index.js';
+import { YoutubeResolver } from '../playback/youtubeResolver.js';
+import { createCommandRegistry } from './commandRegistry.js';
+// import { resolveTypedInput } from '../playback/intentPipeline.js';
 import { CONTROL_FLAGS, SIGNAL_EXIT_CODES, isPrivateModeEnabled } from '../core/constants.js';
-import { killAllMpv } from '../player/killAllMpv.js';
+import { killAllMpv } from '../playback/killAllMpv.js';
 import { trace, truncateTraceLogForNewSession } from '../core/debugTrace.js';
 
 // A single token's flag name, but ONLY when it's actually dash-prefixed —

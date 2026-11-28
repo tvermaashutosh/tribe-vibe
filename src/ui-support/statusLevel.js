@@ -1,5 +1,5 @@
 import { STATUS_COLOR, STATUS_ICON } from '../core/constants.js';
-import { colorize } from '../text/ansiColor.js';
+import { colorize } from '../core/ansiColor.js';
 
 // One shared severity vocabulary for every inline status message across the
 // app — success (something worked), warning (bad/duplicate input, or a

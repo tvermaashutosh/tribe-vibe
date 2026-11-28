@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Player } from '../src/player/player.js';
+import { Player } from '../src/playback/player.js';
 
 function fakeIpc() {
   const sent = [];

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { YoutubeResolver } from '../src/resolvers/youtubeResolver.js';
+import { YoutubeResolver } from '../src/playback/youtubeResolver.js';
 
 function tempCacheDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-cache-test-'));

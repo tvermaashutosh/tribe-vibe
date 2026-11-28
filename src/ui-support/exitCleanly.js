@@ -1,4 +1,4 @@
-import { releaseSessionLock } from '../repository/sessionLock.js';
+import { releaseSessionLock } from '../data/sessionLock.js';
 
 // process.exit() terminates immediately, so UI-driven exits must release
 // their own lease instead of relying on cli.js's finally block. Requiring

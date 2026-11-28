@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { readJsonArray, writeJsonAtomic } from '../src/repository/jsonStore.js';
+import { readJsonArray, writeJsonAtomic } from '../src/data/jsonStore.js';
 
 function tempFilePath(name = 'store.json') {
   return path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-jsonstore-test-')), name);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { exportAboutPdf } from '../src/export/exportAboutPdf.js';
+import { exportAboutPdf } from '../src/app/exportAboutPdf.js';
 
 function tempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-about-pdf-test-'));
@@ -44,7 +44,7 @@ test('exportAboutPdf covers the general, LLD, and design-pattern content', async
   const pdf = fs.readFileSync(outputPath, 'latin1');
 
   assert.match(pdf, /keyboard-first CLI music player/); // general
-  assert.match(pdf, /Repository layer/); // LLD
+  assert.match(pdf, /Data layer/); // LLD
   assert.match(pdf, /Design Patterns/); // design patterns
   assert.match(pdf, /song aliases, artist aliases, and playlists/);
   assert.match(pdf, /Private mode hides playback headings and song titles; file paths remain visible/);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { SettingsRepository } from '../src/repository/settingsRepository.js';
+import { SettingsRepository } from '../src/data/settingsRepository.js';
 
 function tempConfigDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-settings-test-'));

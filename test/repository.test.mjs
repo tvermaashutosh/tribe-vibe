@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { AliasRepository } from '../src/repository/aliasRepository.js';
-import { PlaylistRepository } from '../src/repository/playlistRepository.js';
-import { TokenRegistry } from '../src/repository/tokenRegistry.js';
+import { AliasRepository } from '../src/data/aliasRepository.js';
+import { PlaylistRepository } from '../src/data/playlistRepository.js';
+import { TokenRegistry } from '../src/data/tokenRegistry.js';
 
 function tempConfigDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-test-'));

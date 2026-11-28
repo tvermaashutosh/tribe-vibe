@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PlaylistRepository } from '../src/repository/playlistRepository.js';
+import { PlaylistRepository } from '../src/data/playlistRepository.js';
 
 function tempConfigDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-playlist-test-'));

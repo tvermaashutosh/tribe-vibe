@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractLoopFlag, extractLiteralQueryFlag } from '../src/pipeline/flags.js';
+import { extractLoopFlag, extractLiteralQueryFlag } from '../src/playback/flags.js';
 
 test('extracts -loop and -l with a value, case-insensitively', () => {
   assert.deepEqual(extractLoopFlag(['-loop=10', 'foo', 'bar']), { loop: '10', remaining: ['foo', 'bar'] });

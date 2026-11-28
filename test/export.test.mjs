@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import ExcelJS from 'exceljs';
-import { exportToExcel } from '../src/export/exportToExcel.js';
+import { exportToExcel } from '../src/app/exportToExcel.js';
 
 function fakeAliasRepo(entries) {
   return { all: () => entries };

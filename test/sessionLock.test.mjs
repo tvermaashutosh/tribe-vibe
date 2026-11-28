@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { acquireSessionLock, releaseSessionLock } from '../src/repository/sessionLock.js';
+import { acquireSessionLock, releaseSessionLock } from '../src/data/sessionLock.js';
 
 const lockDriver = fileURLToPath(new URL('./helpers/sessionLockDriver.mjs', import.meta.url));
 

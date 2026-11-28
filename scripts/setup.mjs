@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getPlatform } from '../src/platform/index.js';
-import { runDiagnostics } from '../src/diagnostics/runDiagnostics.js';
+import { runDiagnostics } from '../src/app/runDiagnostics.js';
 import { formatCliStatus } from '../src/ui-support/statusLevel.js';
 
 function runStep(command, args) {

@@ -4,7 +4,7 @@ import net from 'node:net';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { MpvIpcClient } from '../src/player/mpvIpcClient.js';
+import { MpvIpcClient } from '../src/playback/mpvIpcClient.js';
 
 // Node's EventEmitter throws synchronously when 'error' is emitted with zero
 // listeners registered for it — a documented special case for that one event

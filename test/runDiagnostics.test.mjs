@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { findAllOnPath, parseUpdateOutput, checkWritableDir, checkYtDlp, checkHotkeyTool, checkMpv } from '../src/diagnostics/runDiagnostics.js';
+import { findAllOnPath, parseUpdateOutput, checkWritableDir, checkYtDlp, checkHotkeyTool, checkMpv } from '../src/app/runDiagnostics.js';
 
 function withIsolatedPath(fn) {
   return async () => {

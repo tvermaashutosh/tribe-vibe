@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { MpvDaemonSupervisor } from '../player/mpvDaemonSupervisor.js';
+import { MpvDaemonSupervisor } from '../playback/mpvDaemonSupervisor.js';
 import { spawnAndCollect } from '../core/spawnAndCollect.js';
 import { MPV_BINARY, YTDLP_BINARY } from '../core/constants.js';
 

@@ -3,7 +3,7 @@ import { Box, Text, useInput } from 'ink';
 import TextInput from 'ink-text-input';
 import Picker from './Picker.jsx';
 import StatusText from './StatusText.jsx';
-import { resolveTypedInput } from '../pipeline/index.js';
+import { resolveTypedInput } from '../playback/intentPipeline.js';
 import { buildBrowseItems } from '../ui-support/browseItems.js';
 import { moveSelection } from '../ui-support/skipListNav.js';
 import { playEscapeAction } from '../ui-support/playEscape.js';

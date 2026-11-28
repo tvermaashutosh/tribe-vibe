@@ -1,4 +1,4 @@
-import { acquireSessionLock, releaseSessionLock } from '../../src/repository/sessionLock.js';
+import { acquireSessionLock, releaseSessionLock } from '../../src/data/sessionLock.js';
 
 const platform = { getConfigDir: () => process.argv[2] };
 const lease = acquireSessionLock(platform);

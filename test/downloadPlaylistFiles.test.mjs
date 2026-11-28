@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
-import { downloadPlaylistFiles } from '../src/player/downloadPlaylistFiles.js';
+import { downloadPlaylistFiles } from '../src/playback/downloadPlaylistFiles.js';
 
 function songs(count) {
   return Array.from({ length: count }, (_, i) => ({ videoId: `v${i}`, title: `Song ${i}` }));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveIntent, resolveTypedInput } from '../src/pipeline/index.js';
+import { resolveIntent, resolveTypedInput } from '../src/playback/intentPipeline.js';
 
 function fakeAliasRepo(entries) {
   return {

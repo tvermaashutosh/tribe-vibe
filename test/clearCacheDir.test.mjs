@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { clearCacheDir } from '../src/repository/clearCacheDir.js';
+import { clearCacheDir } from '../src/data/clearCacheDir.js';
 
 function tempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-test-'));

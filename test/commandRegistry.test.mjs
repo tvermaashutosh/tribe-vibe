@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCommandRegistry } from '../src/commands/commandRegistry.js';
+import { createCommandRegistry } from '../src/app/commandRegistry.js';
 
 function fakePlayer() {
   const calls = [];

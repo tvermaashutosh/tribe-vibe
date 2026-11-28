@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { colorize } from '../src/text/ansiColor.js';
+import { colorize } from '../src/core/ansiColor.js';
 
 function withTTY(value, fn) {
   return () => {

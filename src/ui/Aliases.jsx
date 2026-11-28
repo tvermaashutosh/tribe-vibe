@@ -5,7 +5,7 @@ import TextInput from 'ink-text-input';
 import Picker from './Picker.jsx';
 import SkipList from './SkipList.jsx';
 import StatusText from './StatusText.jsx';
-import { resolveTypedInput } from '../pipeline/index.js';
+import { resolveTypedInput } from '../playback/intentPipeline.js';
 import { SCREEN_LABEL } from '../core/constants.js';
 import { DIVIDER_ITEM } from '../ui-support/divider.js';
 import { buildAliasListItems } from '../ui-support/aliasListItems.js';
