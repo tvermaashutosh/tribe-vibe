@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getPlatform } from '../src/platform/index.js';
 import { runDiagnostics } from '../src/diagnostics/runDiagnostics.js';
-import { formatCliStatus } from '../src/ui/statusLevel.js';
+import { formatCliStatus } from '../src/ui-support/statusLevel.js';
 
 function runStep(command, args) {
   return new Promise((resolve, reject) => {

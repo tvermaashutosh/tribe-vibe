@@ -1,6 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';
-import { DEFAULT_SETTINGS } from '../constants.js';
+import { DEFAULT_SETTINGS } from '../core/constants.js';
 import { writeJsonAtomic } from './jsonStore.js';
 
 function withDefaults(settings = {}) {

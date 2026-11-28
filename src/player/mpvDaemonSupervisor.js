@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import net from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
-import { MPV_BINARY } from '../constants.js';
+import { MPV_BINARY } from '../core/constants.js';
 
 // Singleton/Supervisor: exactly one mpv daemon per session. Checks whether
 // the IPC socket is already alive before spawning — never risks two

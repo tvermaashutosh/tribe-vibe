@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { trace, truncateTraceLogForNewSession, LOG_PATH } from '../src/debugTrace.js';
+import { trace, truncateTraceLogForNewSession, LOG_PATH } from '../src/core/debugTrace.js';
 
 function withEnv(value, fn) {
   return async () => {

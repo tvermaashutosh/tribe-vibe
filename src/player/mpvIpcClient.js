@@ -1,6 +1,6 @@
 import net from 'node:net';
 import { EventEmitter } from 'node:events';
-import { trace } from '../debugTrace.js';
+import { trace } from '../core/debugTrace.js';
 
 // Proxy: stands in for the real mpv process across a socket, same call shape
 // (send a command, get a result back) as if it were local — distinct from

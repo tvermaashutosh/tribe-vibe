@@ -1,6 +1,6 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { trace } from '../debugTrace.js';
-import { SIGNAL_EXIT_CODES, MPV_BINARY, DEFAULT_SETTINGS, isPrivateModeEnabled } from '../constants.js';
+import { trace } from '../core/debugTrace.js';
+import { SIGNAL_EXIT_CODES, MPV_BINARY, DEFAULT_SETTINGS, isPrivateModeEnabled } from '../core/constants.js';
 
 // Guards only the window between "mpv just exited" and this process's own
 // controlled exit — confirmed by tracing a real hang that this process can

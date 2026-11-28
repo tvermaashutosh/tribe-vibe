@@ -9,7 +9,7 @@ import { moveSelection } from '../ui-support/skipListNav.js';
 import { playEscapeAction } from '../ui-support/playEscape.js';
 import { theme } from '../ui-support/theme.js';
 import { ViewHeading } from './AppDisplay.jsx';
-import { isPrivateModeEnabled } from '../constants.js';
+import { isPrivateModeEnabled } from '../core/constants.js';
 
 // Runs the exact same Pipeline the typed CLI uses (normalize -> classify ->
 // resolve) — so "tsw tt loop=10" behaves identically whether you typed it in

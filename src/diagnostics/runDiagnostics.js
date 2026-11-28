@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { MpvDaemonSupervisor } from '../player/mpvDaemonSupervisor.js';
-import { spawnAndCollect } from '../spawnAndCollect.js';
-import { MPV_BINARY, YTDLP_BINARY } from '../constants.js';
+import { spawnAndCollect } from '../core/spawnAndCollect.js';
+import { MPV_BINARY, YTDLP_BINARY } from '../core/constants.js';
 
 // Runs a fixed set of read-only checks and returns plain results — no
 // commands are ever executed on the user's behalf. Each check reports a

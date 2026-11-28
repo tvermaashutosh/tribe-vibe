@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSingleFlag } from '../src/cli.js';
+import { parseSingleFlag } from '../src/app/cli.js';
 
 // Bug: aliases/playlists are legally allowed to be named a bare word like
 // "pause" or "kill" (validateToken only forbids a leading -), but the old

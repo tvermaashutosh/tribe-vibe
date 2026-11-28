@@ -1,7 +1,7 @@
 import { playForeground } from './playForeground.js';
 import { downloadPlaylistFiles } from './downloadPlaylistFiles.js';
-import { trace } from '../debugTrace.js';
-import { DEFAULT_SETTINGS } from '../constants.js';
+import { trace } from '../core/debugTrace.js';
+import { DEFAULT_SETTINGS } from '../core/constants.js';
 
 // Shared by the typed CLI and the Ink "Play" screen — both hand off to a real
 // foreground mpv the same way, so this is the one place that logic lives.

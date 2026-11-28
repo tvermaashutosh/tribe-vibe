@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { run } from '../src/cli.js';
-import { trace } from '../src/debugTrace.js';
-import { formatCliStatus } from '../src/ui/statusLevel.js';
+import { run } from '../src/app/cli.js';
+import { trace } from '../src/core/debugTrace.js';
+import { formatCliStatus } from '../src/ui-support/statusLevel.js';
 
 trace('bin/tv.js: starting run()');
 run(process.argv)

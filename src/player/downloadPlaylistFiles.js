@@ -1,5 +1,5 @@
-import { trace } from '../debugTrace.js';
-import { DEFAULT_PLAYLIST_DOWNLOAD_CONCURRENCY } from '../constants.js';
+import { trace } from '../core/debugTrace.js';
+import { DEFAULT_PLAYLIST_DOWNLOAD_CONCURRENCY } from '../core/constants.js';
 
 // Pulled out of directPlay.js's own playPlaylistForeground, plain logic with
 // no Ink/mpv involved, so it's testable without needing a real TTY.

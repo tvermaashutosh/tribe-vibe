@@ -9,7 +9,7 @@ import Playing from './Playing.jsx';
 import { exitCleanly } from '../ui-support/exitCleanly.js';
 import { createInitialAppState, appNavigationReducer, shouldRenderAppFrame } from '../ui-support/appNavigation.js';
 import { AppDisplayProvider, ViewHeading } from './AppDisplay.jsx';
-import { isPrivateModeEnabled } from '../constants.js';
+import { isPrivateModeEnabled } from '../core/constants.js';
 
 export default function App({ ctx }) {
   const [navigation, dispatch] = useReducer(

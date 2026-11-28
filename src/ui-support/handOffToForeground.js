@@ -1,5 +1,5 @@
 import { formatCliStatus } from './statusLevel.js';
-import { trace } from '../debugTrace.js';
+import { trace } from '../core/debugTrace.js';
 import { exitCleanly } from './exitCleanly.js';
 
 // Pulled out of Play.jsx so any screen with a deterministic play action

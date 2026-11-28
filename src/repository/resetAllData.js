@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { DEFAULT_SETTINGS } from '../constants.js';
+import { DEFAULT_SETTINGS } from '../core/constants.js';
 
 // Wipes every piece of persisted state tribe-vibe itself owns: aliases,
 // playlists, settings (back to defaults), and the downloaded-audio cache.

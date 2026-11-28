@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { getPlatform } from './platform/index.js';
+import { getPlatform } from '../platform/index.js';
 
 // On by default — set TRIBE_VIBE_TRACE=0 to opt out. Traces the full
 // lifecycle of a play (download -> foreground mpv -> terminal restore ->

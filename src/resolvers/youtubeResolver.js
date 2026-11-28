@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnAndCollect } from '../spawnAndCollect.js';
-import { YTDLP_BINARY } from '../constants.js';
-import { trace } from '../debugTrace.js';
+import { spawnAndCollect } from '../core/spawnAndCollect.js';
+import { YTDLP_BINARY } from '../core/constants.js';
+import { trace } from '../core/debugTrace.js';
 
 // Chain of Responsibility: YouTube's serving behavior for direct/streamed
 // URLs shifts over time (which player clients still get plain https URLs,

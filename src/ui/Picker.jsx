@@ -7,7 +7,7 @@ import { DIVIDER_ITEM } from '../ui-support/divider.js';
 import { theme } from '../ui-support/theme.js';
 import { buildSearchResultRows } from '../ui-support/searchResultRows.js';
 import { ViewHeading } from './AppDisplay.jsx';
-import { DEFAULT_SETTINGS } from '../constants.js';
+import { DEFAULT_SETTINGS } from '../core/constants.js';
 
 // The shared Search -> List -> Listen -> Pick flow. Reused across several
 // call sites: an ambiguous free-text play (confirm = play now), song-alias

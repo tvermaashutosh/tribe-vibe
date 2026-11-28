@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnAndCollect } from '../src/spawnAndCollect.js';
+import { spawnAndCollect } from '../src/core/spawnAndCollect.js';
 
 function fakeBin(script) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-spawn-test-'));

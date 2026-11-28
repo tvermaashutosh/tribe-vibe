@@ -1,23 +1,23 @@
-import { getPlatform } from './platform/index.js';
-import { AliasRepository } from './repository/aliasRepository.js';
-import { PlaylistRepository } from './repository/playlistRepository.js';
-import { SettingsRepository } from './repository/settingsRepository.js';
-import { TokenRegistry } from './repository/tokenRegistry.js';
-import { clearCacheDir } from './repository/clearCacheDir.js';
-import { acquireSessionLock, releaseSessionLock } from './repository/sessionLock.js';
-import { MpvDaemonSupervisor } from './player/mpvDaemonSupervisor.js';
-import { MpvIpcClient } from './player/mpvIpcClient.js';
-import { Player } from './player/player.js';
-import { playSongForeground, playPlaylistForeground } from './player/directPlay.js';
-import { formatPlaylistSongList } from './player/playlistSongList.js';
-import { formatCliStatus } from './ui-support/statusLevel.js';
-import { clearPrivatePlaybackBlankLine } from './ui-support/clearPrivatePlaybackBlankLine.js';
-import { YoutubeResolver } from './resolvers/youtubeResolver.js';
-import { createCommandRegistry } from './commands/commandRegistry.js';
-// import { resolveTypedInput } from './pipeline/index.js';
-import { CONTROL_FLAGS, SIGNAL_EXIT_CODES, isPrivateModeEnabled } from './constants.js';
-import { killAllMpv } from './player/killAllMpv.js';
-import { trace, truncateTraceLogForNewSession } from './debugTrace.js';
+import { getPlatform } from '../platform/index.js';
+import { AliasRepository } from '../repository/aliasRepository.js';
+import { PlaylistRepository } from '../repository/playlistRepository.js';
+import { SettingsRepository } from '../repository/settingsRepository.js';
+import { TokenRegistry } from '../repository/tokenRegistry.js';
+import { clearCacheDir } from '../repository/clearCacheDir.js';
+import { acquireSessionLock, releaseSessionLock } from '../repository/sessionLock.js';
+import { MpvDaemonSupervisor } from '../player/mpvDaemonSupervisor.js';
+import { MpvIpcClient } from '../player/mpvIpcClient.js';
+import { Player } from '../player/player.js';
+import { playSongForeground, playPlaylistForeground } from '../player/directPlay.js';
+import { formatPlaylistSongList } from '../player/playlistSongList.js';
+import { formatCliStatus } from '../ui-support/statusLevel.js';
+import { clearPrivatePlaybackBlankLine } from '../ui-support/clearPrivatePlaybackBlankLine.js';
+import { YoutubeResolver } from '../resolvers/youtubeResolver.js';
+import { createCommandRegistry } from '../commands/commandRegistry.js';
+// import { resolveTypedInput } from '../pipeline/index.js';
+import { CONTROL_FLAGS, SIGNAL_EXIT_CODES, isPrivateModeEnabled } from '../core/constants.js';
+import { killAllMpv } from '../player/killAllMpv.js';
+import { trace, truncateTraceLogForNewSession } from '../core/debugTrace.js';
 
 // A single token's flag name, but ONLY when it's actually dash-prefixed —
 // aliases/playlists are legally allowed to be named a bare "pause" or "kill"
@@ -136,7 +136,7 @@ async function runSession({ args, platform, isControlFlag, flag, sessionLock }) 
   };
 
   const launchApp = async (initialIntent) => {
-    const { launchMenu } = await import('../dist/ui.js');
+    const { launchMenu } = await import('../../dist/ui.js');
     // Keep the shell's prompt/banner above the app intact. After MPV returns,
     // restore this cursor and erase only the app's terminal area so Play can
     // occupy the same view instead of being appended below MPV's logs.
@@ -256,7 +256,7 @@ async function runSession({ args, platform, isControlFlag, flag, sessionLock }) 
   // if (intent.kind === 'song' || intent.kind === 'playlist') return launchApp(intent);
   //
   // if (intent.kind === 'search') {
-  //   const { pickFromSearch } = await import('../dist/ui.js');
+  //   const { pickFromSearch } = await import('../../dist/ui.js');
   //   const picked = await pickFromSearch({
   //     query: intent.query,
   //     top: settingsRepo.all().top,

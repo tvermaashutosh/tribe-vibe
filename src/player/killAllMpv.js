@@ -1,5 +1,5 @@
 import { getPlatform } from '../platform/index.js';
-import { MPV_BINARY } from '../constants.js';
+import { MPV_BINARY } from '../core/constants.js';
 
 function isAlive(pid) {
   try {
