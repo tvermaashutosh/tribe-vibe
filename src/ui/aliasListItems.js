@@ -1,4 +1,4 @@
-// Pulled out of AliasScreen.jsx's list mode, same reason buildBrowseItems
+// Pulled out of Aliases.jsx's list mode, same reason buildBrowseItems
 // was pulled out of Play.jsx: plain logic with no JSX, testable without a
 // real TTY. Only the alias rows themselves — the divider and the static
 // "+ New.../Back" rows stay in the component, since they're never part of
@@ -6,7 +6,7 @@
 import { sortByRecency } from './sortByRecency.js';
 import { alignColumns } from './alignColumns.js';
 
-// AliasScreen.jsx passes in only one type's aliases at a time (Songs or
+// Aliases.jsx passes in only one type's aliases at a time (Songs or
 // Artists is a whole separate screen now) — so there's no "(type)" suffix
 // column here the way Play's mixed browse list needs one: every row on this
 // screen is already the same kind, so repeating it on every line would be

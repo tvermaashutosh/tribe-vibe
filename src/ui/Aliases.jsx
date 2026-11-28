@@ -22,7 +22,7 @@ const SCREEN_LABEL = { song: 'Songs', artist: 'Artists' };
 // ambiguous search, not a one-click play). Splitting the underlying storage
 // was never on the table — same AliasRepository, same aliases.json, just
 // two focused views onto it instead of one screen mixing both together.
-export default function AliasScreen({ ctx, type, onBack, onPlayIntent }) {
+export default function Aliases({ ctx, type, onBack, onPlayIntent }) {
   const [mode, setMode] = useState('list');
   const [selectedToken, setSelectedToken] = useState(null);
   const [nameInput, setNameInput] = useState('');

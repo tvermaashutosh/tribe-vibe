@@ -17,7 +17,7 @@ export function launchMenu(ctx) {
 }
 
 // A typed search (`tv some vague lyrics`) hands off straight to this Picker
-// with no MainMenu/App in between, so keep its horizontal margins consistent
+// with no Menu/App in between, so keep its horizontal margins consistent
 // with the main app without adding a blank row above the view.
 export function pickFromSearch({ query, top, resolver, player, aliasRepo, playlistRepo, tokenRegistry }) {
   return new Promise((resolve) => {

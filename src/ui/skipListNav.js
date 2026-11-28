@@ -4,7 +4,7 @@
 // skip-direction cases are exactly where a bug would hide.
 //
 // `skipDefault: true` is a separate, weaker flag than `divider`: an item
-// carrying it (e.g. AliasScreen/Playlists' own "+ New ..." row, now pinned
+// carrying it (e.g. Aliases/Playlists' own "+ New ..." row, now pinned
 // above the real list) is still fully reachable by arrow keys and selectable
 // by enter — moveSelection never looks at this flag at all — it's only
 // passed over when picking where the list opens. Falls back to the plain

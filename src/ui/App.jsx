@@ -1,11 +1,11 @@
 import React, { useEffect, useReducer } from 'react';
 import { Box, Text, useInput } from 'ink';
-import MainMenu from './MainMenu.jsx';
+import Menu from './Menu.jsx';
 import Play from './Play.jsx';
-import AliasScreen from './AliasScreen.jsx';
+import Aliases from './Aliases.jsx';
 import Playlists from './Playlists.jsx';
 import Settings from './Settings.jsx';
-import NowPlaying from './NowPlaying.jsx';
+import Playing from './Playing.jsx';
 import { exitCleanly } from './exitCleanly.js';
 import { createInitialAppState, appNavigationReducer, shouldRenderAppFrame } from './appNavigation.js';
 import { AppDisplayProvider, ViewHeading } from './AppDisplay.jsx';
@@ -54,12 +54,12 @@ export default function App({ ctx }) {
         paddingRight={1}
       >
         <ViewHeading brand>tribe-vibe</ViewHeading>
-        {navigation.screen === 'main' && <MainMenu onNavigate={(screen) => dispatch({ type: 'navigate', screen })} />}
-        {navigation.screen === 'nowPlaying' && <NowPlaying />}
+        {navigation.screen === 'main' && <Menu onNavigate={(screen) => dispatch({ type: 'navigate', screen })} />}
+        {navigation.screen === 'playing' && <Playing />}
         {navigation.screen === 'play' && <Play ctx={ctx} onBack={backFromPlay} onPlayIntent={playIntent} />}
-        {navigation.screen === 'songs' && <AliasScreen ctx={ctx} type="song" onBack={() => dispatch({ type: 'navigate', screen: 'main' })} onPlayIntent={playIntent} />}
+        {navigation.screen === 'songs' && <Aliases ctx={ctx} type="song" onBack={() => dispatch({ type: 'navigate', screen: 'main' })} onPlayIntent={playIntent} />}
         {navigation.screen === 'playlists' && <Playlists ctx={ctx} onBack={() => dispatch({ type: 'navigate', screen: 'main' })} onPlayIntent={playIntent} />}
-        {navigation.screen === 'artists' && <AliasScreen ctx={ctx} type="artist" onBack={() => dispatch({ type: 'navigate', screen: 'main' })} />}
+        {navigation.screen === 'artists' && <Aliases ctx={ctx} type="artist" onBack={() => dispatch({ type: 'navigate', screen: 'main' })} />}
         {navigation.screen === 'settings' && (
           <Settings
             ctx={ctx}
