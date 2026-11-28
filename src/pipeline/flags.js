@@ -41,3 +41,20 @@ export function extractLiteralQueryFlag(tokens) {
   }
   return { literal, remaining };
 }
+
+export class FlagsState {
+  constructor(nextState) {
+    this.nextState = nextState;
+  }
+
+  transition(context) {
+    const { literal, remaining: afterQuery } = extractLiteralQueryFlag(context.tokens);
+    const { loop, remaining } = extractLoopFlag(afterQuery);
+    return this.nextState.transition({
+      ...context,
+      literal,
+      modifiers: { loop },
+      tokens: remaining,
+    });
+  }
+}

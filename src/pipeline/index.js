@@ -1,36 +1,25 @@
-import { normalizeArgs } from './normalize.js';
-import { extractLoopFlag, extractLiteralQueryFlag } from './flags.js';
-import { classifyTokens } from './classify.js';
-import { buildIntent } from './resolve.js';
+import { NormalizeState } from './normalize.js';
+import { FlagsState } from './flags.js';
+import { ClassifyState } from './classify.js';
+import { ResolveState } from './resolve.js';
 
-// The whole pipeline, as a chain of pure stages, each flag extracted from
-// anywhere in the token list rather than any fixed position — order never
-// matters for any single flag, matching -l/-loop's own contract. A fixed
-// priority only matters where two flags could otherwise interact:
-//   1. -q/-query — a mode-switch, not a value: does everything left over
-//      get alias-resolved, or taken as one literal search string?
-//   2. -l/-loop — a modifier, composable either way #1 goes
-//   3. classify + resolve — only reached when #1 said "alias-resolve it"
+const pipeline = new NormalizeState(
+  new FlagsState(
+    new ClassifyState(
+      new ResolveState(),
+    ),
+  ),
+);
+
+// Each state owns its transition to the next state. Flags are extracted
+// before classification, and literal-query mode skips classification while
+// still transitioning to the final resolver.
 export function resolveIntent(rawArgs, { aliasRepo, playlistRepo }) {
-  const tokens = normalizeArgs(rawArgs);
-  const { literal, remaining: afterQuery } = extractLiteralQueryFlag(tokens);
-  const { loop, remaining } = extractLoopFlag(afterQuery);
-
-  if (literal) {
-    const query = remaining.join(' ');
-    if (!query) return { kind: 'empty', deterministic: false, modifiers: { loop } };
-    return { kind: 'search', deterministic: false, query, modifiers: { loop } };
-  }
-
-  // Playlist tokens are deterministic targets only when they are the entire
-  // target. Inside a longer phrase they are ordinary search words, otherwise
-  // a playlist named "fire" hijacks searches such as "playing with fire song".
-  const classified = classifyTokens(remaining, {
+  return pipeline.transition({
+    rawArgs,
     aliasRepo,
     playlistRepo,
-    matchPlaylistTokens: remaining.length === 1,
   });
-  return buildIntent({ ...classified, modifiers: { loop } });
 }
 
 // The single entry point for "resolve one line of typed input" — used

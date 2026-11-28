@@ -6,3 +6,16 @@ export function normalizeArgs(rawArgs) {
   const collapsed = joined.replace(/\s*=\s*/g, '=');
   return collapsed.split(/\s+/).filter(Boolean);
 }
+
+export class NormalizeState {
+  constructor(nextState) {
+    this.nextState = nextState;
+  }
+
+  transition(context) {
+    return this.nextState.transition({
+      ...context,
+      tokens: normalizeArgs(context.rawArgs),
+    });
+  }
+}

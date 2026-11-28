@@ -29,3 +29,21 @@ export function classifyTokens(tokens, { aliasRepo, playlistRepo, matchPlaylistT
 
   return { aliasMatches, freeText };
 }
+
+export class ClassifyState {
+  constructor(nextState) {
+    this.nextState = nextState;
+  }
+
+  transition(context) {
+    const classified = context.literal
+      ? null
+      : classifyTokens(context.tokens, {
+        aliasRepo: context.aliasRepo,
+        playlistRepo: context.playlistRepo,
+        matchPlaylistTokens: context.tokens.length === 1,
+      });
+
+    return this.nextState.transition({ ...context, classified });
+  }
+}

@@ -149,6 +149,22 @@ test('resolveTypedInput: -q/-query bypasses the classifier entirely for a litera
   assert.equal(c.query, 'tsw');
 });
 
+test('literal-query state transitions to resolution without invoking alias or playlist classification', () => {
+  const unexpectedClassifierCall = {
+    resolveToken() {
+      assert.fail('literal-query input must not be classified');
+    },
+  };
+
+  const intent = resolveIntent(['-q', 'literal', 'query'], {
+    aliasRepo: unexpectedClassifierCall,
+    playlistRepo: unexpectedClassifierCall,
+  });
+
+  assert.equal(intent.kind, 'search');
+  assert.equal(intent.query, 'literal query');
+});
+
 test('resolveTypedInput: without -q, behaves exactly like resolveIntent (alias-aware)', () => {
   const aliasRepo = fakeAliasRepo([{ token: 'tsw', type: 'artist', value: 'Taylor Swift' }, { token: 'tt', type: 'song', videoId: 'abc123', title: 'Taylor Swift - 22' }]);
   const playlistRepo = fakePlaylistRepo();

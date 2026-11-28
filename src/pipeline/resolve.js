@@ -47,3 +47,15 @@ export function buildIntent({ modifiers, aliasMatches, freeText }) {
     modifiers,
   };
 }
+
+export class ResolveState {
+  transition(context) {
+    if (context.literal) {
+      const query = context.tokens.join(' ');
+      if (!query) return { kind: 'empty', deterministic: false, modifiers: context.modifiers };
+      return { kind: 'search', deterministic: false, query, modifiers: context.modifiers };
+    }
+
+    return buildIntent({ ...context.classified, modifiers: context.modifiers });
+  }
+}
