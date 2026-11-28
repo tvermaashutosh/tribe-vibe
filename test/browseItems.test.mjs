@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildBrowseItems } from '../src/ui/browseItems.js';
+import { buildBrowseItems } from '../src/ui-support/browseItems.js';
 
 function fakeAliasRepo(entries) {
   return { all: () => entries };

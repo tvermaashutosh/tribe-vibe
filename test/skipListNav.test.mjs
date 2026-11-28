@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findFirstSelectable, moveSelection } from '../src/ui/skipListNav.js';
+import { findFirstSelectable, moveSelection } from '../src/ui-support/skipListNav.js';
 
 function items(...labels) {
   return labels.map((label) => (label === '---' ? { divider: true, value: '__divider__', label: '---' } : { value: label, label }));

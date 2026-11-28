@@ -4,10 +4,10 @@ import TextInput from 'ink-text-input';
 import Picker from './Picker.jsx';
 import StatusText from './StatusText.jsx';
 import { resolveTypedInput } from '../pipeline/index.js';
-import { buildBrowseItems } from './browseItems.js';
-import { moveSelection } from './skipListNav.js';
-import { playEscapeAction } from './playEscape.js';
-import { theme } from './theme.js';
+import { buildBrowseItems } from '../ui-support/browseItems.js';
+import { moveSelection } from '../ui-support/skipListNav.js';
+import { playEscapeAction } from '../ui-support/playEscape.js';
+import { theme } from '../ui-support/theme.js';
 import { ViewHeading } from './AppDisplay.jsx';
 import { isPrivateModeEnabled } from '../constants.js';
 

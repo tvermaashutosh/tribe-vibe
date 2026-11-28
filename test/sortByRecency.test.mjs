@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sortByRecency } from '../src/ui/sortByRecency.js';
+import { sortByRecency } from '../src/ui-support/sortByRecency.js';
 
 test('sortByRecency orders most-recently-touched first', () => {
   const items = [{ id: 'old', updatedAt: 100 }, { id: 'new', updatedAt: 300 }, { id: 'mid', updatedAt: 200 }];

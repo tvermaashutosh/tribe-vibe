@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { appNavigationReducer, createInitialAppState, shouldRenderAppFrame } from '../src/ui/appNavigation.js';
+import { appNavigationReducer, createInitialAppState, shouldRenderAppFrame } from '../src/ui-support/appNavigation.js';
 
 test('the app opens its regular menu when there is no startup playback intent', () => {
   assert.deepEqual(createInitialAppState(undefined), { screen: 'main', pendingIntent: null });

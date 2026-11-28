@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import stringWidth from 'string-width';
-import { buildSearchResultRows } from '../src/ui/searchResultRows.js';
+import { buildSearchResultRows } from '../src/ui-support/searchResultRows.js';
 
 function inkWidth(value) {
   return [...value].reduce((width, character) => width + Math.max(stringWidth(character), character.length > 1 ? 2 : 1), 0);

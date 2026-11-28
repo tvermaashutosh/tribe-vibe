@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from 'react';
 import { Text } from 'ink';
 import { DEFAULT_SETTINGS, isPrivateModeEnabled } from '../constants.js';
-import { theme } from './theme.js';
+import { theme } from '../ui-support/theme.js';
 
 const DEFAULT_PRIVATE_MODE = DEFAULT_SETTINGS.privateMode;
 const AppDisplayContext = createContext({ privateMode: DEFAULT_PRIVATE_MODE });

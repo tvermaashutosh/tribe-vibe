@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { acquireSessionLock } from '../src/repository/sessionLock.js';
-import { handOffToForeground } from '../src/ui/handOffToForeground.js';
+import { handOffToForeground } from '../src/ui-support/handOffToForeground.js';
 
 function fakePlatform() {
   const configDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-test-'));

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { acquireSessionLock } from '../src/repository/sessionLock.js';
-import { exitCleanly } from '../src/ui/exitCleanly.js';
+import { exitCleanly } from '../src/ui-support/exitCleanly.js';
 
 function fakePlatform() {
   const configDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tribe-vibe-test-'));

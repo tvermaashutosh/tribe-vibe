@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, Text, useInput } from 'ink';
-import { findFirstSelectable, moveSelection } from './skipListNav.js';
-import { theme } from './theme.js';
+import { findFirstSelectable, moveSelection } from '../ui-support/skipListNav.js';
+import { theme } from '../ui-support/theme.js';
 
 // A minimal stand-in for ink-select-input, used only for lists that include a
 // non-interactive divider row (see divider.js). ink-select-input has no

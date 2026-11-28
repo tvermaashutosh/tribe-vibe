@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clearPrivatePlaybackBlankLine } from '../src/ui/clearPrivatePlaybackBlankLine.js';
+import { clearPrivatePlaybackBlankLine } from '../src/ui-support/clearPrivatePlaybackBlankLine.js';
 
 test("clears Ink's trailing blank row before private playback in a TTY", () => {
   const writes = [];

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import stringWidth from 'string-width';
-import { alignColumns } from '../src/ui/alignColumns.js';
+import { alignColumns } from '../src/ui-support/alignColumns.js';
 
 test('alignColumns returns an empty array for no rows', () => {
   assert.deepEqual(alignColumns([]), []);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildAliasListItems } from '../src/ui/aliasListItems.js';
+import { buildAliasListItems } from '../src/ui-support/aliasListItems.js';
 
 test('buildAliasListItems returns "token → value" for a song alias, using its title', () => {
   const items = buildAliasListItems([{ token: 'tt', type: 'song', title: 'A Song' }]);

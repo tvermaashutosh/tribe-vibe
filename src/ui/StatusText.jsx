@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Text } from 'ink';
-import { STATUS_ICON, STATUS_COLOR } from './statusLevel.js';
+import { STATUS_ICON, STATUS_COLOR } from '../ui-support/statusLevel.js';
 
 // Every inline warning/success/error message below a screen's own
 // interactive content (a list, a text box, whatever) used to render flush

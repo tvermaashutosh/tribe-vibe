@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPlaylistListItems } from '../src/ui/playlistListItems.js';
+import { buildPlaylistListItems } from '../src/ui-support/playlistListItems.js';
 
 test('buildPlaylistListItems returns "name → N songs" for each playlist', () => {
   const items = buildPlaylistListItems([{ name: 'focus', songs: [{ videoId: 'a' }] }]);

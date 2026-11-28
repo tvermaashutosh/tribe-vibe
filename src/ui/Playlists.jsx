@@ -6,10 +6,10 @@ import Picker from './Picker.jsx';
 import SkipList from './SkipList.jsx';
 import StatusText from './StatusText.jsx';
 import { resolveTypedInput } from '../pipeline/index.js';
-import { DIVIDER_ITEM } from './divider.js';
-import { sortByRecency } from './sortByRecency.js';
-import { buildPlaylistListItems } from './playlistListItems.js';
-import { theme } from './theme.js';
+import { DIVIDER_ITEM } from '../ui-support/divider.js';
+import { sortByRecency } from '../ui-support/sortByRecency.js';
+import { buildPlaylistListItems } from '../ui-support/playlistListItems.js';
+import { theme } from '../ui-support/theme.js';
 import { ViewHeading } from './AppDisplay.jsx';
 
 // One screen for everything playlist-related: the list of existing playlists

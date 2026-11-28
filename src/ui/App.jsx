@@ -6,8 +6,8 @@ import Aliases from './Aliases.jsx';
 import Playlists from './Playlists.jsx';
 import Settings from './Settings.jsx';
 import Playing from './Playing.jsx';
-import { exitCleanly } from './exitCleanly.js';
-import { createInitialAppState, appNavigationReducer, shouldRenderAppFrame } from './appNavigation.js';
+import { exitCleanly } from '../ui-support/exitCleanly.js';
+import { createInitialAppState, appNavigationReducer, shouldRenderAppFrame } from '../ui-support/appNavigation.js';
 import { AppDisplayProvider, ViewHeading } from './AppDisplay.jsx';
 import { isPrivateModeEnabled } from '../constants.js';
 

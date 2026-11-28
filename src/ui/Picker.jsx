@@ -3,9 +3,9 @@ import { Box, Text, useInput } from 'ink';
 import TextInput from 'ink-text-input';
 import SkipList from './SkipList.jsx';
 import StatusText from './StatusText.jsx';
-import { DIVIDER_ITEM } from './divider.js';
-import { theme } from './theme.js';
-import { buildSearchResultRows } from './searchResultRows.js';
+import { DIVIDER_ITEM } from '../ui-support/divider.js';
+import { theme } from '../ui-support/theme.js';
+import { buildSearchResultRows } from '../ui-support/searchResultRows.js';
 import { ViewHeading } from './AppDisplay.jsx';
 import { DEFAULT_SETTINGS } from '../constants.js';
 

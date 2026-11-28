@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { playEscapeAction } from '../src/ui/playEscape.js';
+import { playEscapeAction } from '../src/ui-support/playEscape.js';
 
 test('the first Escape clears the Play query even when it is already empty', () => {
   assert.equal(playEscapeAction(false), 'clear');

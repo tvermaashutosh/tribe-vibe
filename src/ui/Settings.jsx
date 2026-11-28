@@ -6,9 +6,9 @@ import { exportToExcel } from '../export/exportToExcel.js';
 import { exportAboutPdf } from '../export/exportAboutPdf.js';
 import { runDiagnostics } from '../diagnostics/runDiagnostics.js';
 import { resetAllData } from '../repository/resetAllData.js';
-import { STATUS_ICON, STATUS_COLOR } from './statusLevel.js';
+import { STATUS_ICON, STATUS_COLOR } from '../ui-support/statusLevel.js';
 import StatusText from './StatusText.jsx';
-import { theme } from './theme.js';
+import { theme } from '../ui-support/theme.js';
 import { ViewHeading } from './AppDisplay.jsx';
 import { isPrivateModeEnabled } from '../constants.js';
 

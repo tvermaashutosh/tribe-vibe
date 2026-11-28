@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatCliStatus } from '../src/ui/statusLevel.js';
+import { formatCliStatus } from '../src/ui-support/statusLevel.js';
 
 function withTTY(fn) {
   return () => {
