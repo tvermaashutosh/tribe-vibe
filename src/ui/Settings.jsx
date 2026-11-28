@@ -47,6 +47,7 @@ export default function Settings({ ctx, onBack, onSettingsChange }) {
     { label: `💬 Help messages: ${ctx.settings.showHelpMessages ? 'On' : 'Off'}`, value: '__toggleHelp__' },
     { label: `🔒 Private mode: ${isPrivateModeEnabled(ctx.settings.privateMode) ? 'On' : 'Off'}`, value: '__togglePrivateMode__' },
     { label: '🩺 Troubleshoot', value: '__troubleshoot__' },
+    { label: `📝 Debug log file: ${ctx.platform.getDebugLogPath()}`, value: '__debugLogPath__' },
     { label: '⚠️  Reset all data', value: '__resetAll__' },
   ];
 
@@ -150,6 +151,7 @@ export default function Settings({ ctx, onBack, onSettingsChange }) {
         onHighlight={() => showStatus(null)}
         onSelect={async (item) => {
           showStatus(null);
+          if (item.value === '__debugLogPath__') return undefined;
           if (item.value === '__troubleshoot__') {
             setMode('troubleshoot');
             setDiagnostics(null);
