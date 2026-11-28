@@ -10,13 +10,11 @@ import { STATUS_ICON, STATUS_COLOR } from '../ui-support/statusLevel.js';
 import StatusText from './StatusText.jsx';
 import { theme } from '../ui-support/theme.js';
 import { ViewHeading } from './AppDisplay.jsx';
-import { isPrivateModeEnabled } from '../core/constants.js';
+import { SETTING_LABEL, isPrivateModeEnabled } from '../core/constants.js';
 
 // `editing` holds the raw settings key ('top', 'concurrentDownloads') — this
 // maps it to the human-facing words used in prompts/messages, so a reader
 // never sees the internal key name itself.
-const SETTING_LABEL = { top: 'result count', concurrentDownloads: 'concurrent downloads' };
-
 export default function Settings({ ctx, onBack, onSettingsChange }) {
   const [mode, setMode] = useState('list');
   const [editing, setEditing] = useState(null);

@@ -1,32 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnAndCollect } from '../core/spawnAndCollect.js';
-import { YTDLP_BINARY } from '../core/constants.js';
+import { ERROR_SIGNATURES, NETWORK_TIMEOUT_ARGS, YTDLP_BINARY } from '../core/constants.js';
 import { trace } from '../core/debugTrace.js';
-
-// Chain of Responsibility: YouTube's serving behavior for direct/streamed
-// URLs shifts over time (which player clients still get plain https URLs,
-// which formats are offered), and yt-dlp's own error text for a given
-// failure periodically changes wording — a declarative, ordered list rather
-// than an if/else chain, so a new failure signature is one entry appended
-// here, not another branch threaded into existing ones. First match wins;
-// unrecognized messages fall through unchanged, same as before.
-const ERROR_SIGNATURES = [
-  {
-    test: (message) => /HTTP Error 403|Forbidden/i.test(message),
-    enrich: (message, ytDlpConfigHint) =>
-      `${message}\nA 403 usually means YouTube changed which player clients still work, not a stale yt-dlp — try: yt-dlp -U\nCheck ${ytDlpConfigHint} (player_client / remote-components) too.`,
-  },
-  {
-    test: (message) => /Requested format is not available/i.test(message),
-    enrich: (message, ytDlpConfigHint) =>
-      `${message}\nYouTube may have changed what formats it serves — try: yt-dlp -U, then yt-dlp -F <url> to see what's actually offered.\nCheck ${ytDlpConfigHint} (player_client / remote-components) too.`,
-  },
-  {
-    test: (message) => /timed out|timeout/i.test(message),
-    enrich: (message) => `${message}\nLooks like a slow/flaky connection — worth just trying again.`,
-  },
-];
 
 // Takes the config-hint path as a param rather than hardcoding one — that
 // path is OS-dependent (yt-dlp doesn't even look at ~/.config on Windows),
@@ -52,8 +28,6 @@ function enrichError(rawMessage, fallback, ytDlpConfigHint) {
 // while a truly dead connection still fails predictably (3 attempts × 10s
 // each, worst case) instead of hanging on whatever the OS's own default
 // timeout happens to be.
-const NETWORK_TIMEOUT_ARGS = ['--socket-timeout', '10', '--retries', '3', '--fragment-retries', '3'];
-
 // Strategy: today's source is YouTube via yt-dlp, but nothing upstream should
 // assume that — a SoundCloud or local-file resolver could implement the same
 // methods and swap in without touching the pipeline, commands, or UI.

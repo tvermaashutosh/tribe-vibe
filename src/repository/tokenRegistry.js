@@ -1,12 +1,8 @@
+import { TAKEN_AS_LABEL } from '../core/constants.js';
+
 // One flat token namespace across artist aliases, song aliases, and playlist
 // aliases combined — a token can never mean two different things, which is
 // what keeps the classifier's resolution deterministic without extra context.
-const TAKEN_AS_LABEL = {
-  artist: 'an artist alias',
-  song: 'a song alias',
-  playlist: 'a playlist name',
-};
-
 export class TokenRegistry {
   constructor(aliasRepo, playlistRepo) {
     this.aliasRepo = aliasRepo;

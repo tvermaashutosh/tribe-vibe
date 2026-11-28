@@ -1,3 +1,5 @@
+import { LOOP_FLAG_RE, LITERAL_QUERY_FLAG_RE } from '../core/constants.js';
+
 // -l / -loop / --l / --loop (with optional =N) is the only per-token flag
 // inside a play command — extracted before classification runs, so nothing
 // else is reserved: every alias/playlist token, and every free-text word, is
@@ -6,8 +8,6 @@
 // single- and double-dash are accepted (tswift, this app's own predecessor,
 // took `--loop` too — a token starting with `--` would otherwise silently
 // fall through as literal search text instead of being recognized at all).
-const LOOP_FLAG_RE = /^--?(l|loop)(?:=(.+))?$/i;
-
 export function extractLoopFlag(tokens) {
   let loop;
   const remaining = [];
@@ -30,8 +30,6 @@ export function extractLoopFlag(tokens) {
 // is what makes -l stay composable with it (a bare "-q -l" used to silently
 // swallow -l as part of the literal text and drop the loop modifier
 // entirely, since the old check bypassed loop extraction altogether).
-const LITERAL_QUERY_FLAG_RE = /^--?(q|query)$/i;
-
 export function extractLiteralQueryFlag(tokens) {
   let literal = false;
   const remaining = [];

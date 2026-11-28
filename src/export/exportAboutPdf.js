@@ -1,86 +1,19 @@
 import path from 'node:path';
 import fs from 'node:fs';
-
-const EXPORT_FILE_NAME = 'tribe-vibe-about.pdf';
-const PAGE_WIDTH = 612;
-const PAGE_HEIGHT = 792;
-const LEFT_MARGIN = 54;
-const TOP_MARGIN = 54;
-
-const REGULAR = 'F1';
-const BOLD = 'F2';
-const SYMBOL = 'F3';
-const ARROW = '→';
-const ARROW_SYMBOL_BYTE = 0xae;
-
-// WinAnsiEncoding (cp1252) codes for the typographic characters this content
-// uses beyond plain ASCII — confirmed correct by actually rendering a test
-// PDF to an image and inspecting the glyphs, not assumed from a spec table.
-const WINANSI_EXTRA = {
-  '‘': 0x91, // ‘
-  '’': 0x92, // ’
-  '“': 0x93, // “
-  '”': 0x94, // ”
-  '•': 0x95, // •
-  '–': 0x96, // –
-  '—': 0x97, // —
-  '…': 0x85, // …
-};
-
-// One page, real typography (dashes, curly quotes, bullets, an actual arrow
-// glyph) but no color and no images — text only, per what was asked for.
-const CONTENT = [
-  { text: 'tribe-vibe', font: BOLD, size: 16 },
-  { text: 'A keyboard-first CLI music player wrapping mpv. Type an alias, mpv plays it.', font: REGULAR, size: 9 },
-  { blank: true },
-  { text: 'What It Is', font: BOLD, size: 11 },
-  { text: '• Wraps yt-dlp and mpv behind one namespace for song aliases, artist aliases, and playlists.', font: REGULAR, size: 9 },
-  { text: '• Song aliases pin a YouTube video ID, not a search string, so they never drift if', font: REGULAR, size: 9 },
-  { text: '  search rankings change later.', font: REGULAR, size: 9 },
-  { text: '• Every confirmed play runs mpv as a real foreground process attached to the terminal:', font: REGULAR, size: 9 },
-  { text: '  native progress bar, native keybindings (space, arrows, q), nothing reimplemented.', font: REGULAR, size: 9 },
-  { text: '• Private mode hides playback headings and song titles; file paths remain visible.', font: REGULAR, size: 9 },
-  { blank: true },
-  { text: 'Design Patterns', font: BOLD, size: 11 },
-  { text: '• Adapter — PlatformAdapter (per-OS paths), Player (wraps mpv’s IPC protocol)', font: REGULAR, size: 9 },
-  { text: '• Proxy — MpvIpcClient stands in for the real mpv process across an IPC socket', font: REGULAR, size: 9 },
-  { text: '• Factory — getPlatform() selects the right adapter for the current OS', font: REGULAR, size: 9 },
-  { text: '• Builder — buildIntent() assembles the play intent step by step from parsed input', font: REGULAR, size: 9 },
-  { text: '• Singleton/Supervisor — MpvDaemonSupervisor ensures exactly one background daemon', font: REGULAR, size: 9 },
-  { text: '• Strategy — YoutubeResolver; today’s source is YouTube, swappable behind one interface', font: REGULAR, size: 9 },
-  { text: '• Chain of Responsibility — enrichError() tries ordered yt-dlp failure signatures', font: REGULAR, size: 9 },
-  { text: '• State — pipeline stages pass context forward; Picker’s phase drives valid UI transitions', font: REGULAR, size: 9 },
-  { text: '• Pipeline — normalize → flags → classify → resolve, each stage owns its next state', font: REGULAR, size: 9 },
-  { text: '• Command — commandRegistry unifies every hotkey action into one dispatch table', font: REGULAR, size: 9 },
-  { text: '• Repository — alias/playlist/settings storage decoupled from JSON file details', font: REGULAR, size: 9 },
-  { text: '• Facade — cli.js is a thin orchestrator; no business logic lives there', font: REGULAR, size: 9 },
-  { blank: true },
-  { text: 'Low-Level Design', font: BOLD, size: 11 },
-  { text: '• Repository layer (src/repository/): AliasRepository, PlaylistRepository,', font: REGULAR, size: 9 },
-  { text: '  SettingsRepository. Plain JSON under the OS config dir, written via', font: REGULAR, size: 9 },
-  { text: '  temp-file-then-rename for corruption safety.', font: REGULAR, size: 9 },
-  { text: '• Pipeline (src/pipeline/): normalize → flags → classify → resolve; each state', font: REGULAR, size: 9 },
-  { text: '  controls its next transition. Token order, case, and whitespace never matter.', font: REGULAR, size: 9 },
-  { text: '• Player layer (src/player/): two mpv processes, on purpose. A foreground mpv', font: REGULAR, size: 9 },
-  { text: '  (playForeground.js) for every confirmed play — inherited stdio, mpv owns the', font: REGULAR, size: 9 },
-  { text: '  terminal. A background daemon (mpvDaemonSupervisor.js) for hotkeys and the', font: REGULAR, size: 9 },
-  { text: '  Picker’s preview, controlled over mpv’s own JSON IPC socket.', font: REGULAR, size: 9 },
-  { text: '• Platform layer (src/platform/): one adapter per OS resolves config/cache/downloads', font: REGULAR, size: 9 },
-  { text: '  paths and hotkey tooling.', font: REGULAR, size: 9 },
-  { text: '• Resolver (src/resolvers/): wraps yt-dlp for search and confirmed-play downloads.', font: REGULAR, size: 9 },
-  { text: '  Confirmed plays download tracks locally before foreground mpv starts; Picker previews', font: REGULAR, size: 9 },
-  { text: '  stream directly to the background daemon for quick auditioning.', font: REGULAR, size: 9 },
-  { blank: true },
-  { text: 'Data and Storage', font: BOLD, size: 11 },
-  { text: '• aliases.json, playlists.json, settings.json live under the OS config directory.', font: REGULAR, size: 9 },
-  { text: '• Downloaded audio is cached under the OS cache directory, keyed by video ID, for the', font: REGULAR, size: 9 },
-  { text: '  rest of that session. A process attempts cache cleanup only when it acquires the session lock;', font: REGULAR, size: 9 },
-  { text: '  concurrent processes skip cleanup to protect downloads and playback in progress.', font: REGULAR, size: 9 },
-  { text: '• New and changed alias/playlist entries get an updatedAt; lists sort newest first.', font: REGULAR, size: 9 },
-  { text: '  Older entries without a timestamp sort last.', font: REGULAR, size: 9 },
-  { blank: true },
-  { text: 'Generated by tribe-vibe — Settings → About', font: REGULAR, size: 7 },
-];
+import {
+  ABOUT_PDF_CONTENT,
+  ABOUT_PDF_EXPORT_FILE_NAME,
+  ARROW,
+  ARROW_SYMBOL_BYTE,
+  BOLD,
+  LEFT_MARGIN,
+  PAGE_HEIGHT,
+  PAGE_WIDTH,
+  REGULAR,
+  SYMBOL,
+  TOP_MARGIN,
+  WINANSI_EXTRA,
+} from '../core/constants.js';
 
 function encodeWinAnsiChar(char) {
   const code = char.codePointAt(0);
@@ -129,7 +62,7 @@ function buildContentStream() {
   let currentSize = null;
 
   lines.push('BT');
-  for (const item of CONTENT) {
+  for (const item of ABOUT_PDF_CONTENT) {
     const size = item.blank ? 9 : item.size;
     cursorY -= item.blank ? lineHeight(size) * 0.6 : lineHeight(size);
     if (item.blank) continue;
@@ -186,7 +119,7 @@ function buildPdf() {
 
 export async function exportAboutPdf({ downloadsDir }) {
   fs.mkdirSync(downloadsDir, { recursive: true });
-  const outputPath = path.join(downloadsDir, EXPORT_FILE_NAME);
+  const outputPath = path.join(downloadsDir, ABOUT_PDF_EXPORT_FILE_NAME);
   // A fresh file each time, not an in-place overwrite — force:true means a
   // missing prior export (the common case) is a silent no-op, not an error.
   fs.rmSync(outputPath, { force: true });

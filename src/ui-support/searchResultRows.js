@@ -1,6 +1,5 @@
 import stringWidth from 'string-width';
-
-const ELLIPSIS = '…';
+import { ELLIPSIS } from '../core/constants.js';
 
 function truncateToWidth(value, maxWidth) {
   if (stringWidth(value) <= maxWidth) return value;

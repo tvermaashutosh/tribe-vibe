@@ -6,12 +6,11 @@ import Picker from './Picker.jsx';
 import SkipList from './SkipList.jsx';
 import StatusText from './StatusText.jsx';
 import { resolveTypedInput } from '../pipeline/index.js';
+import { SCREEN_LABEL } from '../core/constants.js';
 import { DIVIDER_ITEM } from '../ui-support/divider.js';
 import { buildAliasListItems } from '../ui-support/aliasListItems.js';
 import { theme } from '../ui-support/theme.js';
 import { ViewHeading } from './AppDisplay.jsx';
-
-const SCREEN_LABEL = { song: 'Songs', artist: 'Artists' };
 
 // One screen, reused for both the Songs and Artists menu entries — `type`
 // ('song' or 'artist') is the only thing that changes: which slice of

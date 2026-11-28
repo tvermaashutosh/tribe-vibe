@@ -1,14 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { HEARTBEAT_INTERVAL_MS, OWNER_FILE, STALE_AFTER_MS } from '../core/constants.js';
 
 // A stale timestamp alone must never let a second process steal a lock from a
 // live (possibly long playlist) session. Heartbeats keep normal sessions
 // fresh; the PID check below is the final guard if a process is suspended.
-const STALE_AFTER_MS = 10 * 60 * 1000;
-const HEARTBEAT_INTERVAL_MS = 30 * 1000;
-const OWNER_FILE = 'owner.json';
-
 function lockPath(platform) {
   return path.join(platform.getConfigDir(), '.session-lock');
 }

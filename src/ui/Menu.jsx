@@ -1,14 +1,7 @@
 import React from 'react';
 import { Box } from 'ink';
 import SelectInput from 'ink-select-input';
-
-const ITEMS = [
-  { label: 'Play', value: 'play' },
-  { label: 'Songs', value: 'songs' },
-  { label: 'Playlists', value: 'playlists' },
-  { label: 'Artists', value: 'artists' },
-  { label: 'Settings', value: 'settings' },
-];
+import { MENU_ITEMS } from '../core/constants.js';
 
 // No Exit row — esc already exits from here (App.jsx's own escape handler
 // fires exitCleanly whenever screen === 'main'), so a click-to-exit item
@@ -16,7 +9,7 @@ const ITEMS = [
 export default function Menu({ onNavigate }) {
   return (
     <Box flexDirection="column">
-      <SelectInput items={ITEMS} onSelect={(item) => onNavigate(item.value)} />
+      <SelectInput items={MENU_ITEMS} onSelect={(item) => onNavigate(item.value)} />
     </Box>
   );
 }

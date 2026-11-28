@@ -1,13 +1,11 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import ExcelJS from 'exceljs';
-
-const EXPORT_FILE_NAME = 'tribe-vibe-export.xlsx';
-const HEADER_FILL = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFF00' } };
+import { EXCEL_EXPORT_FILE_NAME, EXCEL_HEADER_FILL } from '../core/constants.js';
 
 function styleHeaderRow(sheet) {
   sheet.getRow(1).eachCell((cell) => {
-    cell.fill = HEADER_FILL;
+    cell.fill = EXCEL_HEADER_FILL;
   });
 }
 
@@ -70,7 +68,7 @@ export async function exportToExcel({ aliasRepo, playlistRepo, resolver, downloa
   styleHeaderRow(artistSheet);
 
   fs.mkdirSync(downloadsDir, { recursive: true });
-  const outputPath = path.join(downloadsDir, EXPORT_FILE_NAME);
+  const outputPath = path.join(downloadsDir, EXCEL_EXPORT_FILE_NAME);
   // A fresh file each time, not an in-place overwrite — force:true means a
   // missing prior export (the common case) is a silent no-op, not an error.
   fs.rmSync(outputPath, { force: true });
